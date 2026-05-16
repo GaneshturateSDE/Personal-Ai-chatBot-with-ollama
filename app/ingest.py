@@ -48,7 +48,7 @@ embedding = HuggingFaceEmbeddings(
 
 # Store into ChromaDB
 db = Chroma.from_documents(
-    docs,
+    docs, 
     embedding,
     persist_directory="app/chroma_db"
 )
