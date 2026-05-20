@@ -1,54 +1,61 @@
-# LearnSphere AI Chatbot Setup Guide
+# LearnSphere AI Chatbot
 
-LearnSphere AI Chatbot is a local AI-powered chatbot using Ollama, Phi3, FastAPI, LangChain, and ChromaDB.
+A local AI-powered chatbot using **Ollama**, **Phi3**, **FastAPI**, **LangChain**, and **ChromaDB**.
 
-This chatbot:
-- Works locally
-- Uses your own training data
+## Features
+
+- Works fully offline
+- Uses custom training data
 - Provides course recommendations
 - Provides career guidance
 - Uses lightweight AI models
-- Supports offline usage
 
 ---
 
-# System Requirements
+## System Requirements
 
-Minimum:
-- 8GB RAM
-- 2GB GPU
-- SSD storage
-- Python 3.10+
+### Minimum
+| Component | Requirement |
+|-----------|-------------|
+| RAM       | 8 GB        |
+| GPU       | 2 GB        |
+| Storage   | SSD         |
+| Python    | 3.10+       |
 
-Recommended:
-- Linux or Ubuntu
-- 16GB RAM
+### Recommended
+| Component | Requirement |
+|-----------|-------------|
+| OS        | Linux / Ubuntu |
+| RAM       | 16 GB       |
 
 ---
 
-# Step 1 — Create Project Folder
+## Setup Instructions
 
+### 1. Create Project Folder
 ```bash
 mkdir chatbot
 cd chatbot
 ```
-Step 2 — Create Virtual Environment
-Linux / Mac
+
+### 2. Create Virtual Environment
+**Linux / Mac**
 ```bash
 python3 -m venv venv
-
 source venv/bin/activate
 ```
-Windows
+**Windows**
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
-Step 3 — Upgrade pip
+
+### 3. Upgrade pip
 ```bash
 pip install --upgrade pip
 ```
-Step 4 — Install Python Libraries
+
+### 4. Install Python Libraries
 ```bash
 pip install fastapi uvicorn
 pip install langchain
@@ -59,66 +66,72 @@ pip install langchain-huggingface
 pip install chromadb
 pip install sentence-transformers
 ```
-Step 5 — Install Ollama
 
-Download and install Ollama:
-```bash
-https://ollama.com
-```
+### 5. Install Ollama
+Download and install from [ollama.com](https://ollama.com).
 
-Step 6 — Verify Ollama Installation
+### 6. Verify Ollama Installation
 ```bash
 ollama --version
 ```
-Step 7 — Download Phi3 Model
+
+### 7. Download Phi3 Model
 ```bash
 ollama run phi3
 ```
 
-This downloads the lightweight Phi3 model locally.
-
-Step 8 — Create Application Structure
+### 8. Create Application Structure
 ```bash
 mkdir app
 mkdir app/data
 mkdir app/chroma_db
 ```
-Step 9 — Create Training Data File
 
-Create file:
-```bash
-app/data/project_info.txt
-```
+### 9. Create Training Data File
+Create `app/data/project_info.txt` with your training content.
+
+### 10. Ingest Training Data
 ```bash
 python app/ingest.py
 ```
-#Expected Output:
-
+**Expected output:**
+```
 Training completed.
-
+```
 This process:
+- Reads training files
+- Splits text into chunks
+- Creates embeddings
+- Stores vectors in ChromaDB
 
-Reads training files
-Splits text into chunks
-
-Creates embeddings
-Stores vectors in ChromaDB
-
-Step 12 — Start Ollama Model
+### 11. Start Ollama Model
 ```bash
 ollama run phi3
 ```
-Keep terminal running.
+Keep this terminal running.
 
-Step 13 — Run FastAPI Server
+### 12. Start FastAPI Server
 ```bash
 uvicorn app.main:app --reload
 ```
-
-#Expected Output:
-```bash
+**Expected output:**
+```
 Uvicorn running on http://127.0.0.1:8000
 ```
 
+---
 
-
+## Project Structure
+```
+chatbot/
+├── app/
+│   ├── chroma_db/         # Vector database storage
+│   ├── data/              # Training data files
+│   │   └── project_info.txt
+│   ├── ingest.py          # Data ingestion script
+│   ├── main.py            # FastAPI server
+│   └── rag.py             # RAG pipeline
+├── venv/                  # Virtual environment
+├── example.js
+└── Readme.md
+```
